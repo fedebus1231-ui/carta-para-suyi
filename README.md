@@ -1,0 +1,1 @@
+# Una pequeña carta para Suyi 🌷\n\nSitio estático hecho con HTML, CSS y JavaScript.\n\n## Probar localmente\nAbrí `index.html` en tu navegador.\n\n## Publicar\nConectá este repositorio a Vercel y usá la raíz del repositorio como directorio del proyecto. No requiere comando de build.\n
