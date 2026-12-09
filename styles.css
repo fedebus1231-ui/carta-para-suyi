@@ -38,13 +38,15 @@ h2{font:500 39px "Caveat",cursive;color:#a86f75;margin:35px 0 22px}
 .back-button{display:block;margin:22px auto 0;border:1px solid #d9bdb5;border-radius:30px;padding:11px 19px;background:#fffaf6;color:#94716f;font:inherit;font-size:12px;cursor:pointer;transition:background .2s}
 .back-button:hover{background:#f3e4df}
 footer{margin-top:auto;padding-top:35px;font-size:8px;letter-spacing:.14em}footer span{color:#bd8989;font-size:13px;margin-left:5px}
-.botanical{position:fixed;width:min(18vw,190px);height:330px;bottom:-32px;opacity:.75;pointer-events:none;z-index:0}
-.botanical-left{left:-28px}.botanical-right{right:-28px;transform:scaleX(-1) rotate(-4deg);opacity:.58}
-.botanical svg{width:100%;height:100%;overflow:visible}
-.stem{fill:none;stroke:#82917a;stroke-width:2.2;stroke-linecap:round}.leaf{fill:#aab49a;stroke:#87977c;stroke-width:1}.petal{fill:#f5dfe0;stroke:#d6aeb0;stroke-width:1.1}.pollen{fill:#c5a45f}.stamen{fill:none;stroke:#c3a25f;stroke-width:1.6;stroke-linecap:round}
+.botanical{position:fixed;width:min(19vw,205px);height:320px;bottom:-28px;pointer-events:none;z-index:0;overflow:hidden;opacity:.28}
+.botanical-left{left:-34px}
+.botanical-right{right:-34px;transform:scaleX(-1) rotate(-5deg);opacity:.22}
+.lily-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:48% 52% 12% 8%;filter:saturate(.82) contrast(.94);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 17%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 17%,#000 78%,transparent 100%)}
+@keyframes letterClose{to{opacity:0;transform:translateY(14px) scale(.99)}}
+.letter-wrap.closing{display:block;animation:letterClose .35s ease forwards}
 body.open .intro{opacity:0;transform:translateY(-12px);pointer-events:none;position:absolute}
 body.open .envelope-flap{transform:rotateX(180deg)}
 body.open .seal{opacity:0}
 body.open .letter-peek{transform:translateY(-20px);opacity:0;transition:all .35s}
-@media(max-width:600px){.page{padding-top:26px}.intro{padding-top:13vh}.botanical{width:100px;height:190px;bottom:-18px;opacity:.48}.botanical-left{left:-18px}.botanical-right{right:-18px}.letter{padding:32px 25px}.letter-body{font-size:15px;line-height:1.85}.letter-wrap{padding-top:0}}
+@media(max-width:600px){.page{padding-top:26px}.intro{padding-top:13vh}.botanical{width:105px;height:205px;bottom:-18px;opacity:.25}.botanical-left{left:-18px}.botanical-right{right:-18px}.letter{padding:32px 25px}.letter-body{font-size:15px;line-height:1.85}.letter-wrap{padding-top:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
