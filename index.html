@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee9">
+  <meta name="description" content="Una pequeña carta hecha con cariño para Suyi.">
+  <title>Una pequeña carta para Suyi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="page">
+    <div class="eyebrow"><span></span> algo hecho especialmente para vos <span></span></div>
+    <section class="intro" id="intro">
+      <p class="overline">con mucho cariño</p>
+      <h1>Una pequeña carta<br><em>para vos, Suyi.</em></h1>
+      <p class="intro-copy">Hay cosas que a veces merecen un lugarcito propio.</p>
+      <button class="envelope-button" id="openLetter" aria-label="Abrir la carta">
+        <span class="envelope-shadow"></span>
+        <span class="envelope">
+          <span class="letter-peek"><span>Para Suyi</span><span>♡</span></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="seal">♡</span>
+        </span>
+        <span class="tap-hint">Tocá el sobre para abrirlo</span>
+      </button>
+    </section>
+
+    <section class="letter-wrap" id="letterWrap" aria-hidden="true">
+      <article class="letter">
+        <div class="letter-top"><span>una carta para vos</span><span class="tiny-flower">✿</span></div>
+        <h2>Suyi,</h2>
+        <div class="letter-body">
+          <p>Hay algo de vos que me encanta y es tu forma tan sincera de ser. Me encanta tu humor, cómo me hacés reír y cómo podemos terminar riéndonos de las cosas más únicas y absurdas.</p>
+          <p>Con vos siento que puedo ser yo mismo, sin tener que pensar demasiado, simplemente disfrutar el momento y reírnos juntos.</p>
+          <p>Y creo que empecé a darme cuenta de lo que sentía cuando te encontrabas en mis pensamientos incluso cuando no estabas conmigo. Cuando empecé a imaginar planes y pensar: «¿Y si hago esto con ella? ¿Y si la invito?».</p>
+          <p>De a poquito empecé a querer sumarte a mis días, a esas cosas que antes hacía solo, porque me di cuenta de que quería compartirlas con vos.</p>
+          <p>No sé exactamente en qué momento empezaste a formar parte de tantos de mis pensamientos, pero sí sé que me gusta tenerte en ellos. Me gusta compartir mis días con vos, descubrir nuevas cosas juntos y todas esas pequeñas situaciones que terminan convirtiéndose en recuerdos.</p>
+          <p>Simplemente quería que supieras lo especial que sos para mí y lo mucho que disfruto tenerte en mi vida.</p>
+        </div>
+        <div class="signature">
+          <span>Con cariño,</span>
+          <strong>un bobo programador,</strong>
+          <strong>Federico Bustos.</strong>
+          <span class="signature-heart">♡</span>
+        </div>
+        <div class="letter-bottom">hecho con cariño y un poquito de código</div>
+      </article>
+      <button class="back-button" id="backToCover">Volver a cerrar la carta</button>
+    </section>
+    <footer>un pequeño detalle, hecho por mí <span>✿</span></footer>
+  </main>
+  <div class="botanical botanical-left" aria-hidden="true">
+    <svg viewBox="0 0 190 330" role="img"><path class="stem" d="M38 325 C58 245 58 175 98 98"/><path class="leaf" d="M55 248 C4 231 1 196 10 181 C39 186 62 209 55 248Z"/><path class="leaf" d="M68 205 C112 198 128 166 121 151 C93 153 70 176 68 205Z"/><path class="petal" d="M98 101 C58 62 67 22 91 9 C111 32 112 68 98 101Z"/><path class="petal" d="M98 101 C78 50 101 17 128 18 C138 48 124 81 98 101Z"/><path class="petal" d="M98 101 C118 51 153 47 169 68 C155 97 125 111 98 101Z"/><path class="petal" d="M98 101 C144 93 163 119 151 145 C119 143 98 124 98 101Z"/><path class="petal" d="M98 101 C105 148 78 171 52 154 C54 124 74 105 98 101Z"/><path class="petal" d="M98 101 C58 128 27 111 31 83 C59 66 84 78 98 101Z"/><circle class="pollen" cx="99" cy="101" r="5"/><path class="stamen" d="M98 101 L76 76 M98 101 L120 72 M98 101 L134 100 M98 101 L80 126"/></svg>
+  </div>
+  <div class="botanical botanical-right" aria-hidden="true">
+    <svg viewBox="0 0 190 330"><path class="stem" d="M150 325 C125 245 134 178 92 98"/><path class="leaf" d="M135 248 C185 231 188 196 179 181 C150 186 128 209 135 248Z"/><path class="leaf" d="M122 205 C78 198 62 166 69 151 C97 153 120 176 122 205Z"/><path class="petal" d="M92 101 C132 62 123 22 99 9 C79 32 78 68 92 101Z"/><path class="petal" d="M92 101 C112 50 89 17 62 18 C52 48 66 81 92 101Z"/><path class="petal" d="M92 101 C72 51 37 47 21 68 C35 97 65 111 92 101Z"/><path class="petal" d="M92 101 C46 93 27 119 39 145 C71 143 92 124 92 101Z"/><path class="petal" d="M92 101 C85 148 112 171 138 154 C136 124 116 105 92 101Z"/><path class="petal" d="M92 101 C132 128 163 111 159 83 C131 66 106 78 92 101Z"/><circle class="pollen" cx="91" cy="101" r="5"/><path class="stamen" d="M92 101 L114 76 M92 101 L70 72 M92 101 L56 100 M92 101 L110 126"/></svg>
+  </div>
+</body>
+</html>
