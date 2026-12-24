@@ -183,3 +183,28 @@ body.intro-done .hero-copy,body.intro-done .portrait-frame,body.intro-done .hand
   .cinema-intro .intro-photo-wrap{width:min(92vw,480px)!important;height:min(57vh,560px)!important}
   .cinema-intro .intro-line{font-size:10px!important}
 }
+
+
+/* Retrato protagonista: ampliar la foto sin mover los textos de debajo. */
+.cinema-intro .intro-photo-wrap{
+  width:min(94vw,820px)!important;
+  height:min(70vh,700px)!important;
+  flex:0 1 auto!important;
+}
+.cinema-intro .intro-copy{
+  width:min(94vw,760px)!important;
+}
+.cinema-intro .text-portrait{
+  width:100%!important;
+  height:100%!important;
+}
+@media(max-width:700px){
+  .cinema-intro .intro-photo-wrap{
+    width:min(96vw,540px)!important;
+    height:min(62vh,620px)!important;
+  }
+  .cinema-intro{
+    gap:8px!important;
+    padding:14px 8px 42px!important;
+  }
+}
