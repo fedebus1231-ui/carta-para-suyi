@@ -45,7 +45,7 @@ input{accent-color:var(--pink);width:130px}
  const duration=document.getElementById('duration'), durationValue=document.getElementById('durationValue');
  const caption=document.getElementById('caption');
  const words=["sorry","lo siento","pardon","scusa","ごめん","미안해","对不起","perdón","I'm sorry"];
- let particles=[],raf=0,start=0;
+ let particles=[],raf=0,start=0,lastFrame=0; const spriteCache=new Map();
  function prepare(){
    const w=1000,h=Math.round(w*img.naturalHeight/img.naturalWidth);
    canvas.width=w;canvas.height=h;
@@ -53,7 +53,7 @@ input{accent-color:var(--pink);width:130px}
    const s=sample.getContext('2d',{willReadFrequently:true});s.drawImage(img,0,0,w,h);
    const data=s.getImageData(0,0,w,h).data;particles=[];
    let n=0;
-   for(let y=5;y<h;y+=7) for(let x=5;x<w;x+=13){
+   for(let y=7;y<h;y+=16) for(let x=8;x<w;x+=20){
      const p=(y*w+x)*4, a=data[p+3]/255;
      if(a<.12)continue;
      const r=data[p],g=data[p+1],b=data[p+2],lum=(.299*r+.587*g+.114*b)/255;
@@ -67,18 +67,20 @@ input{accent-color:var(--pink);width:130px}
  }
  function draw(progress){
    const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
-   ctx.textAlign='center';ctx.textBaseline='middle';
    for(const p of particles){
      const t=Math.max(0,Math.min(1,(progress-p.delay)/(1-p.delay)));
      const ease=t*t*(3-2*t);
-     const drift=1-ease;
+     const x=p.sx+(p.x-p.sx)*ease,y=p.sy+(p.y-p.sy)*ease;
+     const sw=p.sprite.width,sh=p.sprite.height;
+     if(x+sw/2<0||x-sw/2>w||y+sh/2<0||y-sh/2>h)continue;
      ctx.globalAlpha=p.alpha*Math.min(1,progress*3);
-     ctx.fillStyle=p.color;ctx.font='600 '+p.size+'px Arial,"Noto Sans CJK JP",sans-serif';
-     ctx.fillText(p.word,p.sx+(p.x-p.sx)*ease,p.sy+(p.y-p.sy)*ease);
+     ctx.drawImage(p.sprite,x-sw/2,y-sh/2);
    }
    ctx.globalAlpha=1;
  }
  function animate(now){
+   if(now-lastFrame<33 && now-start<Number(duration.value)*1000){raf=requestAnimationFrame(animate);return}
+   lastFrame=now;
    const seconds=Number(duration.value),p=Math.min(1,(now-start)/(seconds*1000));
    draw(p);
    const dissolve=Math.max(0,Math.min(1,(p-.2)/.58));
