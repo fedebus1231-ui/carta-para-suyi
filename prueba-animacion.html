@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba — retrato tipográfico</title>
+<style>
+:root{color-scheme:dark;--pink:#ff8fc4;--bg:#080609}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 38%,#251321,#080609 70%);color:#f8edf4;font-family:Arial,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,1000px);display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{font-size:clamp(17px,2.5vw,24px);font-weight:500;letter-spacing:.18em;margin:0;color:var(--pink);text-align:center}
+.stage{position:relative;width:min(92vw,760px);height:min(68vh,690px);min-height:300px;display:grid;place-items:center}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage img{opacity:1;transition:opacity .35s}
+.stage canvas{opacity:0;pointer-events:none}
+.caption{font-size:11px;letter-spacing:.15em;color:#cbb6c5;text-align:center;min-height:1em}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;width:100%;font-size:12px;color:#d9c8d4}
+button{border:1px solid #ff8fc477;background:#190f19;color:#ffeaf4;padding:10px 16px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--pink)}
+label{display:flex;align-items:center;gap:9px}
+input{accent-color:var(--pink);width:130px}
+.note{font-size:10px;color:#8f7d8c;text-align:center}
+@media(max-width:600px){.stage{height:58vh;min-height:280px}.controls{gap:10px}.note{max-width:90vw}}
+</style>
+</head>
+<body>
+<main>
+<h1>RETRATO FORMADO POR PALABRAS</h1>
+<div class="stage">
+<img id="photo" src="assets/suyai-portrait.webp" alt="Retrato original">
+<canvas id="portrait" aria-label="Retrato reconstruido con palabras"></canvas>
+</div>
+<div class="caption" id="caption">La fotografía original</div>
+<div class="controls">
+<button id="replay" type="button">↻ Repetir animación</button>
+<label>Duración <input id="duration" type="range" min="4" max="14" value="8" step="1"><output id="durationValue">8 s</output></label>
+</div>
+<div class="note">Prueba independiente: estos cambios no modifican la carta ni su introducción.</div>
+</main>
+<script>
+(() => {
+ const img=document.getElementById('photo'), canvas=document.getElementById('portrait');
+ const ctx=canvas.getContext('2d'), replay=document.getElementById('replay');
+ const duration=document.getElementById('duration'), durationValue=document.getElementById('durationValue');
+ const caption=document.getElementById('caption');
+ const words=["sorry","lo siento","pardon","scusa","ごめん","미안해","对不起","perdón","I'm sorry"];
+ let particles=[],raf=0,start=0;
+ function prepare(){
+   const w=1000,h=Math.round(w*img.naturalHeight/img.naturalWidth);
+   canvas.width=w;canvas.height=h;
+   const sample=document.createElement('canvas');sample.width=w;sample.height=h;
+   const s=sample.getContext('2d',{willReadFrequently:true});s.drawImage(img,0,0,w,h);
+   const data=s.getImageData(0,0,w,h).data;particles=[];
+   let n=0;
+   for(let y=5;y<h;y+=7) for(let x=5;x<w;x+=13){
+     const p=(y*w+x)*4, a=data[p+3]/255;
+     if(a<.12)continue;
+     const r=data[p],g=data[p+1],b=data[p+2],lum=(.299*r+.587*g+.114*b)/255;
+     if(lum<.025)continue;
+     const pink=r>g*1.1&&r>b*1.05,shade=Math.round(35+lum*210);
+     const angle=Math.random()*Math.PI*2,dist=Math.max(w,h)*(.22+Math.random()*.72);
+     particles.push({x,y,sx:x+Math.cos(angle)*dist,sy:y+Math.sin(angle)*dist,
+       word:words[n++%words.length],color:pink?'#ff91c5':`rgb(${shade},${shade},${shade})`,
+       alpha:.55+lum*.4,size:5.1+Math.random()*1.1,delay:Math.random()*.22});
+   }
+ }
+ function draw(progress){
+   const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   for(const p of particles){
+     const t=Math.max(0,Math.min(1,(progress-p.delay)/(1-p.delay)));
+     const ease=t*t*(3-2*t);
+     const drift=1-ease;
+     ctx.globalAlpha=p.alpha*Math.min(1,progress*3);
+     ctx.fillStyle=p.color;ctx.font='600 '+p.size+'px Arial,"Noto Sans CJK JP",sans-serif';
+     ctx.fillText(p.word,p.sx+(p.x-p.sx)*ease,p.sy+(p.y-p.sy)*ease);
+   }
+   ctx.globalAlpha=1;
+ }
+ function animate(now){
+   const seconds=Number(duration.value),p=Math.min(1,(now-start)/(seconds*1000));
+   draw(p);
+   const dissolve=Math.max(0,Math.min(1,(p-.2)/.58));
+   img.style.opacity=String(1-dissolve);
+   canvas.style.opacity=String(Math.min(1,Math.max(0,(p-.06)/.3)));
+   caption.textContent=p<.12?'La fotografía original':p<1?'Las palabras están reconstruyendo el retrato':'Retrato reconstruido con palabras';
+   if(p<1)raf=requestAnimationFrame(animate);
+ }
+ function run(){
+   cancelAnimationFrame(raf);img.style.opacity='1';canvas.style.opacity='0';
+   draw(0);caption.textContent='La fotografía original';
+   start=performance.now()+900;raf=requestAnimationFrame(function wait(now){
+     if(now<start){raf=requestAnimationFrame(wait);return} animate(now);
+   });
+ }
+ duration.addEventListener('input',()=>durationValue.textContent=duration.value+' s');
+ replay.addEventListener('click',run);
+ if(img.complete&&img.naturalWidth){prepare();run()}else img.addEventListener('load',()=>{prepare();run()},{once:true});
+})();
+</script>
+</body>
+</html>
