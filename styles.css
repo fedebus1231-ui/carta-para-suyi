@@ -50,3 +50,19 @@ body.intro-done .cinema-intro{display:none}
 body.intro-done .hero-copy,body.intro-done .portrait-frame,body.intro-done .handwritten,body.intro-done .open-trigger,body.intro-done .hero-footer{opacity:1}
 @media(max-width:700px){.intro-copy{top:16%;left:22px;width:90vw}.intro-line{font-size:clamp(22px,7vw,40px);margin:10px 0}.intro-name{font-size:clamp(58px,16vw,92px);margin-top:20px}.intro-photo-wrap{top:37%;right:0;width:78vw;height:53%;opacity:0}.intro-photo-wrap:before{background:linear-gradient(180deg,#030205 0%,transparent 28%),linear-gradient(0deg,#030205 0%,transparent 25%)}.intro-photo{object-position:center bottom}.intro-final{left:22px;bottom:12%;font-size:8px}.intro-skip{right:14px;bottom:14px;font-size:8px;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.cinema-intro{animation:introExit .2s ease 1.2s forwards}.intro-kicker,.intro-line,.intro-name,.intro-photo-wrap,.intro-final{opacity:1;filter:none;transform:none;animation:none}.intro-photo{animation:none}.intro-flash,.intro-grain{display:none}}
+
+
+/* Retrato tipográfico: primero foto limpia, después la misma imagen hecha de palabras. */
+.cinema-intro{background:#050407;animation:introExit 1s cubic-bezier(.7,0,.2,1) 9.2s forwards}
+.intro-grain,.intro-flash{display:none}
+.intro-line{text-shadow:none;animation:introText .7s ease forwards}
+.line-one{animation-delay:.35s}.line-two{animation-delay:.85s}.line-three{animation-delay:1.35s}
+.intro-name{animation:nameResolve 1.2s ease 1.8s forwards}
+.intro-photo-wrap{opacity:1;overflow:visible;animation:none;top:8%;height:84%;width:min(46vw,620px)}
+.intro-photo-wrap:before{display:none}
+.intro-photo{filter:none;mix-blend-mode:normal;transform:none;animation:none;object-fit:contain}
+.text-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:textPortraitBuild 4.8s ease-in-out 2.3s forwards}
+@keyframes textPortraitBuild{0%{opacity:0;filter:blur(5px)}35%{opacity:.35;filter:blur(1px)}75%,100%{opacity:1;filter:blur(0)}}
+.intro-final{animation:introText .8s ease 7.2s forwards}
+@media(max-width:700px){.intro-photo-wrap{top:37%;right:0;width:82vw;height:54%}.text-portrait{inset:0}.intro-photo{object-position:center bottom}}
+@media(prefers-reduced-motion:reduce){.text-portrait{animation:none;opacity:1}}
