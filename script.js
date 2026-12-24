@@ -2,3 +2,17 @@ const openButton=document.getElementById("openLetter");const backButton=document
 
 // Entrada progresiva de la portada, respetando la preferencia de movimiento reducido.
 requestAnimationFrame(() => document.body.classList.add("page-ready"));
+
+
+// Control de la secuencia cinematográfica y opción para omitirla.
+const intro=document.getElementById("cinemaIntro");
+const skipIntro=document.getElementById("skipIntro");
+let introClosed=false;
+function finishIntro(){
+  if(introClosed)return;
+  introClosed=true;
+  document.body.classList.add("intro-done");
+  intro?.setAttribute("aria-hidden","true");
+}
+skipIntro?.addEventListener("click",finishIntro);
+window.setTimeout(finishIntro,10300);
