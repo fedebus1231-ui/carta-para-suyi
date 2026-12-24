@@ -22,53 +22,113 @@ window.setTimeout(finishIntro, 14000);
 
 
 
-// Construcción y transición controlada por JavaScript para evitar conflictos CSS.
+
+/* Retrato tipográfico real: cada palabra viaja hasta la posición que ocupa en la foto. */
 (() => {
-  const canvas=document.getElementById("textPortrait");
-  const photo=document.querySelector(".intro-photo");
-  const intro=document.getElementById("cinemaIntro");
-  if(!canvas||!photo||!intro)return;
-  const ctx=canvas.getContext("2d",{willReadFrequently:true});
-  const words=["sorry","perdón","pardon","scusa","ごめん","미안해","对不起","lo siento","sorry"];
-  let started=false;
-  function buildPortrait(){
-    if(started||!photo.naturalWidth)return;
-    started=true;
-    const w=840,h=Math.round(w*photo.naturalHeight/photo.naturalWidth);
-    canvas.width=w;canvas.height=h;
-    const sample=document.createElement("canvas");sample.width=w;sample.height=h;
-    const sctx=sample.getContext("2d",{willReadFrequently:true});
-    sctx.drawImage(photo,0,0,w,h);
-    const pixels=sctx.getImageData(0,0,w,h).data;
-    ctx.clearRect(0,0,w,h);ctx.textAlign="center";ctx.textBaseline="middle";
-    let n=0;
-    for(let y=4;y<h;y+=7){
-      for(let x=8;x<w;x+=21){
-        const p=(y*w+x)*4,a=pixels[p+3]/255;
-        if(a<.2)continue;
-        const r=pixels[p],g=pixels[p+1],b=pixels[p+2];
-        const lum=(r*.299+g*.587+b*.114)/255;
-        if(lum<.06)continue;
-        const pink=r>g*1.14&&r>b*1.07;
-        ctx.globalAlpha=Math.min(1,a*(.5+lum*.55));
-        ctx.fillStyle=pink?"#f58bb8":`rgb(${Math.round(r*.9+22)},${Math.round(g*.9+22)},${Math.round(b*.9+22)})`;
-        ctx.font="600 7px Arial,sans-serif";
-        ctx.fillText(words[n++%words.length],x,y,21);
+  const canvas = document.getElementById("textPortrait");
+  const photo = document.querySelector(".intro-photo");
+  const intro = document.getElementById("cinemaIntro");
+  if (!canvas || !photo || !intro) return;
+
+  const ctx = canvas.getContext("2d");
+  const words = ["sorry", "lo siento", "pardon", "scusa", "ごめん", "미안해", "对不起", "sorry", "perdón"];
+  let particles = [];
+  let started = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function makePortrait() {
+    if (started || !photo.naturalWidth) return;
+    started = true;
+
+    const width = 1000;
+    const height = Math.round(width * photo.naturalHeight / photo.naturalWidth);
+    canvas.width = width;
+    canvas.height = height;
+
+    const sample = document.createElement("canvas");
+    sample.width = width;
+    sample.height = height;
+    const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
+    sampleCtx.drawImage(photo, 0, 0, width, height);
+    const pixels = sampleCtx.getImageData(0, 0, width, height).data;
+
+    // Un punto de texto por cada zona de la fotografía, con densidad suficiente
+    // para que las palabras reconstruyan contornos y sombras reconocibles.
+    let index = 0;
+    for (let y = 5; y < height; y += 9) {
+      for (let x = 8; x < width; x += 19) {
+        const p = (y * width + x) * 4;
+        const alpha = pixels[p + 3] / 255;
+        if (alpha < 0.16) continue;
+
+        const red = pixels[p], green = pixels[p + 1], blue = pixels[p + 2];
+        const luminance = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
+        if (luminance < 0.035) continue;
+
+        const pink = red > green * 1.12 && red > blue * 1.06;
+        const shade = Math.round(45 + luminance * 195);
+        const color = pink ? "rgb(245,139,184)" : `rgb(${shade},${shade},${shade})`;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 90 + Math.random() * Math.max(width, height) * 0.42;
+
+        particles.push({
+          x, y,
+          sx: x + Math.cos(angle) * distance,
+          sy: y + Math.sin(angle) * distance,
+          word: words[index++ % words.length],
+          color,
+          alpha: Math.min(1, alpha * (0.55 + luminance * 0.55)),
+          size: 7 + Math.random() * 1.2,
+          delay: Math.random() * 0.24
+        });
       }
     }
-    ctx.globalAlpha=1;
-    // La foto se mantiene limpia unos instantes y luego se convierte en texto.
-    const begin=performance.now()+2200,duration=5200;
-    function frame(now){
-      const t=Math.max(0,Math.min(1,(now-begin)/duration));
-      const eased=t*t*(3-2*t);
-      photo.style.opacity=String(1-eased);
-      canvas.style.opacity=String(eased);
-      if(t<1&&!intro.classList.contains("intro-done"))requestAnimationFrame(frame);
+
+    function draw(progress) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const particle of particles) {
+        const local = Math.max(0, Math.min(1, (progress - particle.delay) / (1 - particle.delay)));
+        const eased = 1 - Math.pow(1 - local, 3);
+        const x = particle.sx + (particle.x - particle.sx) * eased;
+        const y = particle.sy + (particle.y - particle.sy) * eased;
+
+        ctx.globalAlpha = particle.alpha * Math.min(1, progress * 2.5);
+        ctx.fillStyle = particle.color;
+        ctx.font = `600 ${particle.size}px Arial, sans-serif`;
+        ctx.fillText(particle.word, x, y);
+      }
+      ctx.globalAlpha = 1;
     }
-    requestAnimationFrame(frame);
+
+    if (reduceMotion) {
+      draw(1);
+      photo.style.opacity = "0";
+      canvas.style.opacity = "1";
+      return;
+    }
+
+    const startAt = performance.now() + 2600;
+    const duration = 6500;
+
+    function animate(now) {
+      if (intro.classList.contains("intro-done")) return;
+      const progress = Math.max(0, Math.min(1, (now - startAt) / duration));
+      draw(progress);
+
+      // La fotografía se va disolviendo mientras las palabras llegan a su lugar.
+      const dissolve = Math.max(0, Math.min(1, (progress - 0.08) / 0.55));
+      photo.style.opacity = String(1 - dissolve);
+      canvas.style.opacity = String(Math.min(1, progress * 2.2));
+
+      if (progress < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
   }
-  if(photo.complete&&photo.naturalWidth)buildPortrait();
-  else photo.addEventListener("load",buildPortrait,{once:true});
-  photo.addEventListener("error",()=>console.error("No se pudo cargar assets/suyai-portrait.webp"),{once:true});
+
+  if (photo.complete && photo.naturalWidth) makePortrait();
+  else photo.addEventListener("load", makePortrait, { once: true });
+  photo.addEventListener("error", () => console.error("No se pudo cargar el retrato tipográfico."), { once: true });
 })();
