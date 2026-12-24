@@ -131,3 +131,55 @@ body.intro-done .hero-copy,body.intro-done .portrait-frame,body.intro-done .hand
   .intro-photo{animation:none;opacity:1}
   .text-portrait{animation:none;opacity:0}
 }
+
+
+/* Intro final: evitar reglas antiguas y ejecutar la transición desde JS. */
+.cinema-intro{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:clamp(10px,2vh,20px)!important;
+  padding:24px 16px 48px!important;background:#050407!important;
+  animation:none!important;opacity:1!important;visibility:visible!important;
+}
+.cinema-intro .intro-copy{
+  position:relative!important;inset:auto!important;order:2!important;
+  width:min(94vw,700px)!important;text-align:center!important;margin:0!important;
+}
+.cinema-intro .intro-kicker{font-size:8px!important;letter-spacing:.18em!important;margin:0 0 5px!important}
+.cinema-intro .intro-line{
+  font:500 clamp(10px,1.5vw,15px)/1.3 "DM Mono",monospace!important;
+  letter-spacing:.12em!important;margin:2px 0!important;text-shadow:none!important;
+  opacity:1!important;transform:none!important;animation:none!important;
+}
+.cinema-intro .intro-name{
+  font:italic 500 clamp(17px,2.4vw,25px)/1.1 "Playfair Display",serif!important;
+  letter-spacing:.15em!important;margin:7px 0 0!important;opacity:1!important;
+  filter:none!important;animation:none!important;
+}
+.cinema-intro .intro-photo-wrap{
+  position:relative!important;inset:auto!important;order:1!important;
+  width:min(82vw,590px)!important;height:min(66vh,680px)!important;
+  opacity:1!important;overflow:visible!important;animation:none!important;margin:0!important;
+}
+.cinema-intro .intro-photo-wrap:before{display:none!important}
+.cinema-intro .intro-photo{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  filter:none!important;mix-blend-mode:normal!important;transform:none!important;
+  opacity:1;animation:none!important;transition:none!important;
+}
+.cinema-intro .text-portrait{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;opacity:0;filter:none!important;animation:none!important;
+  pointer-events:none!important;
+}
+.cinema-intro .intro-final{
+  position:relative!important;inset:auto!important;order:3!important;margin:0!important;
+  font:8px "DM Mono",monospace!important;letter-spacing:.18em!important;
+  opacity:1!important;animation:none!important;
+}
+.cinema-intro .intro-grain,.cinema-intro .intro-flash{display:none!important}
+@media(max-width:700px){
+  .cinema-intro{gap:10px!important;padding:18px 12px 50px!important}
+  .cinema-intro .intro-photo-wrap{width:min(92vw,480px)!important;height:min(57vh,560px)!important}
+  .cinema-intro .intro-line{font-size:10px!important}
+}
